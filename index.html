@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DropDead Project - แดชบอร์ดระบบโดเนทสตรีมเมอร์ระดับพรีเมียม</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ================= AUTH VIEW ================= -->
+  <div id="auth-view" class="auth-viewport">
+    <!-- Floating background elements -->
+    <div class="auth-bg-blob blob-1"></div>
+    <div class="auth-bg-blob blob-2"></div>
+
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <div class="auth-logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5z"/>
+            <path d="M7 10a5 5 0 0 0 5 5 5 5 0 0 0 5-5"/>
+            <path d="M12 15v3"/>
+            <path d="M9 18h6"/>
+            <circle cx="9" cy="9" r="1" fill="currentColor"/>
+            <circle cx="15" cy="9" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <h2 class="auth-title">DropDead Project</h2>
+        <p class="auth-subtitle">ระบบแจ้งเตือนและโดเนทสตรีมเมอร์ระดับพรีเมียม</p>
+      </div>
+
+      <!-- STEP 1: Google Login Button -->
+      <div id="step-login" class="auth-step active">
+        <button id="btn-google-login" class="auth-btn-google">
+          <!-- Google Icon Color SVG -->
+          <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          เข้าสู่ระบบด้วย Google
+        </button>
+      </div>
+
+      <!-- STEP 2: Loading State -->
+      <div id="step-loading" class="auth-step">
+        <div class="auth-loading-container">
+          <div class="spinner"></div>
+          <span class="loading-text" id="loading-status-text">กำลังเชื่อมต่อบัญชี Google...</span>
+        </div>
+      </div>
+
+      <!-- STEP 3: Setup Username (Register flow) -->
+      <div id="step-username" class="auth-step">
+        <div class="form-group">
+          <label for="username-input" class="form-label">ขั้นตอนสุดท้าย: ตั้งค่าชื่อสตรีมเมอร์ของคุณ</label>
+          <div class="input-wrapper">
+            <!-- User Icon -->
+            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input type="text" id="username-input" class="form-input" placeholder="ตัวอย่าง: Valkyrae_Fan" maxlength="15" autocomplete="off">
+          </div>
+          <div class="form-error-msg" id="username-error">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>กรุณากรอกชื่อสตรีมเมอร์ความยาว 3-15 ตัวอักษร (ไม่เว้นวรรค)</span>
+          </div>
+        </div>
+        <button id="btn-save-username" class="auth-btn-submit">
+          สร้างบัญชีและเข้าสู่ระบบ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD VIEW ================= -->
+  <div id="dashboard-view" class="dashboard-viewport" style="display: none;">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <!-- Skull/DropDead Abstract Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5z"/>
+            <path d="M7 10a5 5 0 0 0 5 5 5 5 0 0 0 5-5"/>
+            <path d="M12 15v3"/>
+            <path d="M9 18h6"/>
+            <circle cx="9" cy="9" r="1" fill="currentColor"/>
+            <circle cx="15" cy="9" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <span class="logo-text">DropDead Project</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active">
+          <a href="#overview">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            ภาพรวม
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#analytics">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            การวิเคราะห์ขั้นสูง
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#widget-creator">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+              <path d="M12 8v8"></path>
+              <path d="M8 12h8"></path>
+            </svg>
+            เครื่องมือสร้างวิดเจ็ต
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#jumpscare-config">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            ตั้งค่าจัมพ์สแกร์
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#settings">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            ตั้งค่าระบบ
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">
+          <!-- Avatar placeholder SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="22" fill="var(--primary-100)"/>
+            <path d="M22 12C18.6863 12 16 14.6863 16 18C16 20.3137 17.3137 22.3137 19.3137 23.3137C16.3137 24.3137 14 27.3137 14 31H30C30 27.3137 27.6863 24.3137 24.6863 23.3137C26.6863 22.3137 28 20.3137 28 18C28 14.6863 25.3137 12 22 12Z" fill="var(--primary-600)"/>
+          </svg>
+          <span class="profile-status"></span>
+        </div>
+        <div class="profile-info">
+          <span class="profile-name" id="sidebar-profile-name">ผู้ใช้</span>
+          <span class="profile-role">สตรีมเมอร์โปรไฟล์</span>
+        </div>
+        
+        <!-- Log Out Button -->
+        <button id="btn-logout" class="btn-logout" title="ออกจากระบบ">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-wrapper">
+      <!-- Top Header -->
+      <header class="header">
+        <div class="header-greeting">
+          <h1 class="header-title" id="header-welcome-title">ยินดีต้อนรับ, สตรีมเมอร์</h1>
+          <p class="header-subtitle">ข้อมูลการแสดงผลภาพซ้อนทับ (Overlay) และสถานะเอนจินของคุณกำลังทำงานได้อย่างยอดเยี่ยมในวันนี้</p>
+        </div>
+
+        <div class="header-right">
+          <!-- Glowing Badged Status -->
+          <div class="status-badge" id="sla-badge">
+            <div class="status-indicator">
+              <span class="status-dot"></span>
+              <span class="status-pulse"></span>
+            </div>
+            <span class="status-text">SLA 99.99% สถานะ: <span class="status-highlight">เสถียร</span></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content">
+
+        <!-- ================= 1. OVERVIEW TAB VIEW ================= -->
+        <div id="tab-overview" class="fade-tab-in">
+          <!-- Grid Layout -->
+          <div class="dashboard-grid">
+            
+            <!-- Row 1: Stats Cards -->
+            <div class="card stats-card revenue-card">
+              <div class="card-bg-glow"></div>
+              <div class="stats-header">
+                <span class="stats-title">รายได้ทั้งหมด</span>
+                <div class="stats-icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="stats-body">
+                <span class="stats-value">124,500 บาท</span>
+                <div class="stats-footer">
+                  <span class="stats-trend">+18.2%</span>
+                  <span class="stats-period">เทียบกับสตรีมครั้งก่อน</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Peak Viewers -->
+            <div class="card stats-card">
+              <div class="stats-header">
+                <span class="stats-title">ยอดผู้ชมสูงสุด</span>
+                <div class="stats-icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="stats-body">
+                <span class="stats-value" id="peak-viewers-value">14,205</span>
+                <div class="stats-footer">
+                  <!-- Mini SVG Sparkline showing trend -->
+                  <div style="flex-grow: 1; max-width: 100px; height: 28px; margin-right: 8px;">
+                    <svg viewBox="0 0 100 30" width="100%" height="100%" style="overflow: visible;">
+                      <path d="M 0,22 Q 15,5 30,18 T 60,8 T 90,14 T 100,5" fill="none" stroke="var(--primary-500)" stroke-width="2" stroke-linecap="round"></path>
+                      <circle cx="100" cy="5" r="2.5" fill="var(--primary-500)"></circle>
+                    </svg>
+                  </div>
+                  <span class="stats-trend">+8.4%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Top TTS Keywords -->
+            <div class="card stats-card">
+              <div class="stats-header">
+                <span class="stats-title">คำศัพท์ TTS ยอดนิยม</span>
+                <div class="stats-icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="stats-body">
+                <div class="tts-keyword-list">
+                  <div class="tts-keyword-item">
+                    <div class="tts-keyword-header">
+                      <span class="tts-keyword-tag">WTF</span>
+                      <span class="tts-keyword-voice">GigaChad AI</span>
+                      <span class="tts-keyword-count">142 ครั้ง</span>
+                    </div>
+                    <div class="tts-progress-track">
+                      <div class="tts-progress-bar tts-bar-blue" style="width: 82%;"></div>
+                    </div>
+                  </div>
+                  <div class="tts-keyword-item">
+                    <div class="tts-keyword-header">
+                      <span class="tts-keyword-tag">LMAO</span>
+                      <span class="tts-keyword-voice">Anime Waifu AI</span>
+                      <span class="tts-keyword-count">98 ครั้ง</span>
+                    </div>
+                    <div class="tts-progress-track">
+                      <div class="tts-progress-bar tts-bar-purple" style="width: 58%;"></div>
+                    </div>
+                  </div>
+                  <div class="tts-keyword-item">
+                    <div class="tts-keyword-header">
+                      <span class="tts-keyword-tag">BOO</span>
+                      <span class="tts-keyword-voice">Ghost Narrator</span>
+                      <span class="tts-keyword-count">64 ครั้ง</span>
+                    </div>
+                    <div class="tts-progress-track">
+                      <div class="tts-progress-bar tts-bar-success" style="width: 38%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Analytics & Widget Preview Simulator -->
+            <!-- Left: Donation Heatmap Card -->
+            <div class="card heatmap-col">
+              <div class="card-header-area">
+                <div class="card-title-group">
+                  <h2 class="card-headline">แผนภูมิความร้อนการโดเนท (นาทีที่มีการโดเนทสูงสุด)</h2>
+                  <span class="card-subheadline">แผนภูมิความเร็วแสดงความถี่การโดเนทรายนาทีในช่วงเวลาที่มีสตรีมผู้คนเข้ามาสูงสุด</span>
+                </div>
+              </div>
+              <div class="heatmap-chart-container">
+                <div class="heatmap-bars">
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 05</span>
+                      <span class="tooltip-value">2,400 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 35%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 10</span>
+                      <span class="tooltip-value">4,100 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 52%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 15</span>
+                      <span class="tooltip-value">8,900 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 78%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 20</span>
+                      <span class="tooltip-value">1,200 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 18%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 25</span>
+                      <span class="tooltip-value">3,500 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 48%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 30</span>
+                      <span class="tooltip-value">14,500 บาท</span>
+                    </div>
+                    <div class="heatmap-bar peak" style="height: 95%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 35</span>
+                      <span class="tooltip-value">6,200 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 65%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 40</span>
+                      <span class="tooltip-value">2,800 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 38%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 45</span>
+                      <span class="tooltip-value">5,100 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 56%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 50</span>
+                      <span class="tooltip-value">12,100 บาท</span>
+                    </div>
+                    <div class="heatmap-bar peak" style="height: 88%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 55</span>
+                      <span class="tooltip-value">1,900 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 25%;"></div>
+                  </div>
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 60</span>
+                      <span class="tooltip-value">3,100 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 42%;"></div>
+                  </div>
+                </div>
+
+                <div class="heatmap-x-axis">
+                  <span class="x-axis-label">0 นาที</span>
+                  <span class="x-axis-label">15 นาที</span>
+                  <span class="x-axis-label">30 นาที</span>
+                  <span class="x-axis-label">45 นาที</span>
+                  <span class="x-axis-label">60 นาที</span>
+                </div>
+
+                <div class="heatmap-legend">
+                  <div class="legend-item">
+                    <span class="legend-color blue"></span>
+                    <span>จำนวนเงินปกติ</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color danger"></span>
+                    <span>นาทีสูงสุด (>10,000 บาท)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Real-time Widget Engine Preview -->
+            <div class="card preview-col">
+              <div class="card-header-area">
+                <div class="card-title-group">
+                  <h2 class="card-headline">พรีวิวเอนจินวิดเจ็ตแบบเรียลไทม์</h2>
+                  <span class="card-subheadline">จำลองการทำงานหน้าต่าง Browser Source ซ้อนทับการแสดงผลของ OBS สด</span>
+                </div>
+              </div>
+              
+              <div class="widget-preview-container">
+                <div class="obs-screen-wrapper" id="obs-screen">
+                  <div class="obs-bounds-guide">
+                    <span class="obs-bounds-label">ขอบเขตการแสดงผล OBS Safe Area</span>
+                  </div>
+                  
+                  <canvas class="obs-canvas" id="obs-canvas"></canvas>
+
+                  <div class="obs-overlay-layer" id="obs-alert-layer">
+                    <!-- Dynamic overlays -->
+                  </div>
+                  
+                  <div class="obs-watermark">
+                    <span class="obs-watermark-dot"></span>
+                    <span>1920x1080 @ 60FPS</span>
+                  </div>
+                </div>
+
+                <!-- Interaction Controls -->
+                <div class="preview-controls">
+                  <button class="preview-btn btn-donate" id="btn-test-donate">
+                    <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="16"></line>
+                      <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                    ทดสอบโดเนท 3 มิติ
+                  </button>
+                  
+                  <button class="preview-btn btn-jumpscare" id="btn-test-jumpscare">
+                    <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                      <line x1="12" y1="9" x2="12" y2="13"></line>
+                      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    ทดสอบจัมพ์สแกร์
+                  </button>
+                </div>
+
+                <!-- Quick Settings -->
+                <div class="quick-settings-panel">
+                  <div class="setting-switch-row">
+                    <div class="setting-label-group">
+                      <span class="setting-label">ระบบสังเคราะห์เสียงประกอบ (Audio Synth)</span>
+                      <span class="setting-desc">เล่นเสียงสังเคราะห์ Web Audio เมื่อกดพรีวิวปุ่มด้านบน</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="setting-sound" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                  <div class="setting-switch-row">
+                    <div class="setting-label-group">
+                      <span class="setting-label">จำลองความโปร่งใสของ OBS (Transparency)</span>
+                      <span class="setting-desc">สลับตารางหมากรุกจำลองเลเยอร์ที่โปร่งแสง</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="setting-transparency" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= 2. ADVANCED ANALYTICS TAB VIEW ================= -->
+        <div id="tab-analytics" class="fade-tab-in" style="display: none;">
+          <!-- Header and Filter Section -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+            <div class="card-title-group">
+              <h2 class="card-headline" style="font-size: 1.6rem; font-weight: 800;">Advanced Analytics & Insights</h2>
+              <span class="card-subheadline">ดูข้อมูลเชิงลึก รายได้จำแนกตามประเภทวิดเจ็ต และคำศัพท์ที่มียอดใช้งานสูงสุด</span>
+            </div>
+            <div>
+              <!-- Timeframe Filter Dropdown -->
+              <select id="timeframe-filter" class="analytics-select">
+                <option value="today">วันนี้ (Today)</option>
+                <option value="week" selected>สัปดาห์นี้ (This Week)</option>
+                <option value="all">ทั้งหมด (All Time)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Summary Cards Grid (Quick Stats) -->
+          <div class="dashboard-grid" style="margin-bottom: 32px;">
+            <!-- Card 1: Total Revenue -->
+            <div class="card stats-card">
+              <div class="stats-header">
+                <span class="stats-title">รายได้รวมทั้งหมด</span>
+                <div class="stats-icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="stats-body">
+                <span class="stats-value" id="analytics-revenue-val">124,500 บาท</span>
+                <div class="stats-footer">
+                  <span class="stats-trend" id="analytics-revenue-trend">+18.2%</span>
+                  <span class="stats-period">จากระยะเวลาก่อนหน้า</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Peak Viewers -->
+            <div class="card stats-card">
+              <div class="stats-header">
+                <span class="stats-title">ยอดผู้ชมสูงสุด</span>
+                <div class="stats-icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="stats-body">
+                <span class="stats-value" id="analytics-viewers-val">14,205 คน</span>
+                <div class="stats-footer">
+                  <span class="stats-subvalue-small" id="analytics-viewers-sub">ความเสถียรของสตรีม: 98.4%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Most Active Donator -->
+            <div class="card stats-card">
+              <div class="stats-header">
+                <span class="stats-title">ผู้สนับสนุนสูงสุด</span>
+                <div class="stats-icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="stats-body">
+                <span class="stats-value" id="analytics-donator-val" style="font-size: 1.85rem; padding-top: 6px;">PloySiri</span>
+                <div class="stats-footer">
+                  <span class="stats-subvalue-small" id="analytics-donator-sub">ยอดบริจาครวม: 25,000 บาท</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Visual Area -->
+          <div class="dashboard-grid" style="margin-bottom: 32px;">
+            <!-- Column Left: Heatmap -->
+            <div class="card heatmap-col">
+              <div class="card-header-area">
+                <div class="card-title-group">
+                  <h2 class="card-headline">Donation Heatmap (Peak Minutes)</h2>
+                  <span class="card-subheadline">แผนภาพแท่งวิเคราะห์ความหนาแน่นของการบริจาคตามระยะนาทีของเวลาสตรีม</span>
+                </div>
+              </div>
+              <div class="heatmap-chart-container">
+                <div class="heatmap-bars" id="analytics-heatmap-bars">
+                  <!-- Bar 1 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 05</span>
+                      <span class="tooltip-value">2,400 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 35%;"></div>
+                  </div>
+                  <!-- Bar 2 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 10</span>
+                      <span class="tooltip-value">4,100 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 52%;"></div>
+                  </div>
+                  <!-- Bar 3 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 15</span>
+                      <span class="tooltip-value">8,900 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 78%;"></div>
+                  </div>
+                  <!-- Bar 4 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 20</span>
+                      <span class="tooltip-value">1,200 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 18%;"></div>
+                  </div>
+                  <!-- Bar 5 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 25</span>
+                      <span class="tooltip-value">3,500 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 48%;"></div>
+                  </div>
+                  <!-- Bar 6 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 30</span>
+                      <span class="tooltip-value">14,500 บาท</span>
+                    </div>
+                    <div class="heatmap-bar peak" style="height: 95%;"></div>
+                  </div>
+                  <!-- Bar 7 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 35</span>
+                      <span class="tooltip-value">6,200 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 65%;"></div>
+                  </div>
+                  <!-- Bar 8 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 40</span>
+                      <span class="tooltip-value">2,800 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 38%;"></div>
+                  </div>
+                  <!-- Bar 9 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 45</span>
+                      <span class="tooltip-value">5,100 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 56%;"></div>
+                  </div>
+                  <!-- Bar 10 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 50</span>
+                      <span class="tooltip-value">12,100 บาท</span>
+                    </div>
+                    <div class="heatmap-bar peak" style="height: 88%;"></div>
+                  </div>
+                  <!-- Bar 11 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 55</span>
+                      <span class="tooltip-value">1,900 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 25%;"></div>
+                  </div>
+                  <!-- Bar 12 -->
+                  <div class="heatmap-bar-wrapper">
+                    <div class="heatmap-tooltip">
+                      <span class="tooltip-time">นาทีที่ 60</span>
+                      <span class="tooltip-value">3,100 บาท</span>
+                    </div>
+                    <div class="heatmap-bar" style="height: 42%;"></div>
+                  </div>
+                </div>
+                <div class="heatmap-x-axis">
+                  <span class="x-axis-label">0m</span>
+                  <span class="x-axis-label">15m</span>
+                  <span class="x-axis-label">30m</span>
+                  <span class="x-axis-label">45m</span>
+                  <span class="x-axis-label">60m</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column Right: Doughnut Chart (Revenue Sources) -->
+            <div class="card preview-col">
+              <div class="card-header-area">
+                <div class="card-title-group">
+                  <h2 class="card-headline">Revenue Sources</h2>
+                  <span class="card-subheadline">สัดส่วนรายได้จำแนกตามประเภทของลูกเล่นหน้าต่างสตรีม</span>
+                </div>
+              </div>
+              
+              <div class="doughnut-chart-container">
+                <div class="doughnut-chart-wrapper">
+                  <svg class="doughnut-svg" viewBox="0 0 100 100">
+                    <!-- Normal Donations (45% of 251.3 = 113.1, offset 0) -->
+                    <circle class="doughnut-segment normal" cx="50" cy="50" r="40" stroke-dasharray="113.1 251.3" stroke-dashoffset="0"></circle>
+                    <!-- 3D Models Alerts (35% of 251.3 = 88.0, offset -113.1) -->
+                    <circle class="doughnut-segment interactive" cx="50" cy="50" r="40" stroke-dasharray="88 251.3" stroke-dashoffset="-113.1"></circle>
+                    <!-- Jumpscare Alerts (20% of 251.3 = 50.2, offset -201.1) -->
+                    <circle class="doughnut-segment jumpscare" cx="50" cy="50" r="40" stroke-dasharray="50.2 251.3" stroke-dashoffset="-201.1"></circle>
+                  </svg>
+                  <div class="doughnut-center">
+                    <span class="doughnut-center-val" id="doughnut-total-text">124.5k</span>
+                    <span class="doughnut-center-label">บาท</span>
+                  </div>
+                </div>
+
+                <!-- Legend Rows -->
+                <div class="legend-list-vertical">
+                  <!-- Normal Row -->
+                  <div class="legend-item-row">
+                    <div class="legend-item-left">
+                      <span class="legend-color-dot normal"></span>
+                      <span class="legend-label-text">โดเนททั่วไป (Normal)</span>
+                    </div>
+                    <span class="legend-item-percent" id="legend-normal-val">45% (56,025 บ.)</span>
+                  </div>
+                  <!-- Interactive Row -->
+                  <div class="legend-item-row">
+                    <div class="legend-item-left">
+                      <span class="legend-color-dot interactive"></span>
+                      <span class="legend-label-text">โดเนทแบบ 3 มิติ (3D)</span>
+                    </div>
+                    <span class="legend-item-percent" id="legend-interactive-val">35% (43,575 บ.)</span>
+                  </div>
+                  <!-- Jumpscare Row -->
+                  <div class="legend-item-row">
+                    <div class="legend-item-left">
+                      <span class="legend-color-dot jumpscare"></span>
+                      <span class="legend-label-text">จัมพ์สแกร์ (Jumpscare)</span>
+                    </div>
+                    <span class="legend-item-percent" id="legend-jumpscare-val">20% (24,900 บ.)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top TTS Keywords Data Table -->
+          <div class="card" style="margin-bottom: 24px; padding-bottom: 0; overflow: hidden;">
+            <div class="card-header-area" style="margin-bottom: 16px; padding: 24px 24px 0 24px;">
+              <div class="card-title-group">
+                <h2 class="card-headline">Top TTS Keywords</h2>
+                <span class="card-subheadline">รายการคีย์เวิร์ดที่ผู้ส่งโดเนทใช้บ่อยที่สุดเพื่อเรียกเสียงสังเคราะห์ AI ในการสตรีม</span>
+              </div>
+            </div>
+            <div style="overflow-x: auto; width: 100%; padding: 0 24px;">
+              <table class="analytics-table">
+                <thead>
+                  <tr>
+                    <th style="width: 90px; text-align: center;" class="sortable-header" data-sort="rank">อันดับ <span class="sort-icon">↕</span></th>
+                    <th class="sortable-header" data-sort="name">ชื่อผู้สนับสนุน <span class="sort-icon">↕</span></th>
+                    <th>ข้อความเสียง TTS</th>
+                    <th style="text-align: right;" class="sortable-header" data-sort="amount">จำนวนเงิน <span class="sort-icon">↕</span></th>
+                    <th style="text-align: right;" class="sortable-header" data-sort="count">จำนวนครั้งที่ซ้ำ <span class="sort-icon">↕</span></th>
+                  </tr>
+                </thead>
+                <tbody id="tts-table-body">
+                  <tr>
+                    <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 30px;">กำลังโหลดข้อมูลสถิติ...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <!-- Pagination Footer -->
+            <div class="pagination-container">
+              <span class="pagination-info" id="tts-pagination-info">แสดงรายการ 0-0 จาก 0</span>
+              <div class="pagination-buttons">
+                <button class="pagination-btn" id="tts-prev-btn" disabled>ก่อนหน้า</button>
+                <div id="tts-page-numbers" style="display: flex; gap: 4px;"></div>
+                <button class="pagination-btn" id="tts-next-btn" disabled>ถัดไป</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 3. WIDGET CREATOR VIEW ================= -->
+        <div id="tab-widget-creator" class="fade-tab-in" style="display: none;">
+          
+          <!-- Header Area -->
+          <div style="margin-bottom: 24px;">
+            <h2 class="card-headline" style="font-size: 1.6rem; font-weight: 800;">Custom Widget Creator</h2>
+            <span class="card-subheadline">ออกแบบ ปรับแต่งฟิสิกส์ ระบบเสียงสังเคราะห์ AI และเชื่อมโยง OBS Widget Link ของคุณ</span>
+          </div>
+
+          <div class="widget-creator-layout">
+            
+            <!-- LEFT COLUMN: Settings Panel -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              
+              <!-- Section A: 3D Interactive Setup -->
+              <div class="card" style="padding: 24px;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">3D Donation Stickers</h3>
+                  <span class="card-subheadline">เลือกสติกเกอร์โมเดล 3 มิติที่จะหล่นลงมาเมื่อมียอดโดเนท</span>
+                </div>
+
+                <!-- Sticker Grid Thumbnails -->
+                <div class="sticker-thumbnails-grid">
+                  <div class="sticker-thumb selected" data-sticker="bomb">
+                    <span class="sticker-thumb-icon">💣</span>
+                    <span class="sticker-thumb-name">Bomb (ระเบิด)</span>
+                  </div>
+                  <div class="sticker-thumb" data-sticker="tomato">
+                    <span class="sticker-thumb-icon">🍅</span>
+                    <span class="sticker-thumb-name">Tomato (มะเขือเทศ)</span>
+                  </div>
+                  <div class="sticker-thumb" data-sticker="coin">
+                    <span class="sticker-thumb-icon">🪙</span>
+                    <span class="sticker-thumb-name">Gold Coin (เหรียญทอง)</span>
+                  </div>
+                </div>
+
+                <!-- Custom Upload button -->
+                <div style="margin-bottom: 0;">
+                  <div class="file-upload-wrapper">
+                    <button class="file-upload-btn">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                      </svg>
+                      อัปโหลดสติ๊กเกอร์ของคุณ (Upload Custom Sticker)
+                    </button>
+                    <input type="file" id="upload-custom-sticker" accept=".gltf,.glb,.obj">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section B: AI TTS & Voice Config -->
+              <div class="card" style="padding: 24px;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Custom AI Voices</h3>
+                  <span class="card-subheadline">เลือกเสียงสังเคราะห์ของผู้อ่านข้อความออกสตรีม</span>
+                </div>
+
+                <!-- Voice options grid -->
+                <div class="voice-option-grid" style="margin-bottom: 0;">
+                  <div class="voice-option-card selected" data-voice="anime">Anime Girl</div>
+                  <div class="voice-option-card" data-voice="demon">Demon Lord</div>
+                  <div class="voice-option-card" data-voice="robot">Cyber Robot</div>
+                </div>
+              </div>
+
+              <!-- Section C: Jumpscare Config -->
+              <div class="card" style="padding: 24px;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Jumpscare Alerts</h3>
+                  <span class="card-subheadline">ตั้งค่าทริกเกอร์สร้างความตกใจเมื่อมียอดโดเนทสูงตามกำหนด</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  <div>
+                    <label class="setting-label" style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">ยอดบริจาคขั้นต่ำเพื่อเปิดเอฟเฟกต์ (บาท)</label>
+                    <input type="number" id="jumpscare-min-donation" class="url-readonly-input" style="width: 100%; cursor: text; background-color: var(--surface);" value="1000">
+                  </div>
+
+                  <div>
+                    <div class="file-upload-wrapper">
+                      <button class="file-upload-btn" style="border-color: var(--error); background-color: rgba(243, 18, 96, 0.04); color: var(--error);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        อัปโหลดไฟล์เสียงสยองขวัญ (Upload Scare Sound)
+                      </button>
+                      <input type="file" id="upload-scare-sound" accept="audio/*">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section D: Alert Layout Options -->
+              <div class="card" style="padding: 24px;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Alert Layout & Position</h3>
+                  <span class="card-subheadline">กำหนดตำแหน่งแสดงผล (ลากวางในหน้าจอ OBS พรีวิวขวาตรงๆ ได้เลย)</span>
+                </div>
+
+                <!-- Sticker Placement Sliders -->
+                <div style="margin-bottom: 16px;">
+                  <span class="setting-label" style="display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; color: var(--secondary);">ตำแหน่งสติ๊กเกอร์ (Sticker Position)</span>
+                  <div class="slider-group">
+                    <div class="slider-header">
+                      <span>ตำแหน่งแนวนอน (Sticker X)</span>
+                      <span id="label-sticker-x-val">50%</span>
+                    </div>
+                    <input type="range" id="slider-sticker-x" class="creator-slider" min="0" max="100" value="50">
+                  </div>
+                  <div class="slider-group" style="margin-bottom: 0;">
+                    <div class="slider-header">
+                      <span>ตำแหน่งแนวตั้ง (Sticker Y)</span>
+                      <span id="label-sticker-y-val">85%</span>
+                    </div>
+                    <input type="range" id="slider-sticker-y" class="creator-slider" min="0" max="100" value="85">
+                  </div>
+                </div>
+
+                <!-- Voice Bubble Placement Sliders -->
+                <div>
+                  <span class="setting-label" style="display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; color: var(--primary-500);">ตำแหน่งข้อความโดเนท (TTS Bubble Position)</span>
+                  <div class="slider-group">
+                    <div class="slider-header">
+                      <span>ตำแหน่งแนวนอน (Bubble X)</span>
+                      <span id="label-bubble-x-val">50%</span>
+                    </div>
+                    <input type="range" id="slider-bubble-x" class="creator-slider" min="0" max="100" value="50">
+                  </div>
+                  <div class="slider-group" style="margin-bottom: 0;">
+                    <div class="slider-header">
+                      <span>ตำแหน่งแนวตั้ง (Bubble Y)</span>
+                      <span id="label-bubble-y-val">75%</span>
+                    </div>
+                    <input type="range" id="slider-bubble-y" class="creator-slider" min="0" max="100" value="75">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: OBS Integration & Preview -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              
+              <!-- Section A: OBS URL Key Generator -->
+              <div class="obs-generator-card">
+                <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700; margin-top: 0; margin-bottom: 6px;">Your Zero-Bundle OBS Link</h3>
+                <span class="card-subheadline">คัดลอกลิงก์เบราว์เซอร์ซอร์สด้านล่างนี้ไปใส่ใน OBS Studio หรือ Streamlabs ของคุณ</span>
+
+                <div class="url-input-group">
+                  <input type="text" id="obs-widget-url" class="url-readonly-input" value="https://dropdead.tv/widget/abc-123" readonly>
+                  <button id="btn-copy-widget-link" class="btn-copy-widget btn-primary-gradient" style="color: var(--text-white);">คัดลอกลิงก์</button>
+                </div>
+              </div>
+
+              <!-- Section B: Live Widget Preview (OBS Simulator) -->
+              <div class="card" style="padding: 24px;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Live Widget Preview</h3>
+                  <span class="card-subheadline">จอภาพจำลอง OBS (สัดส่วน 16:9) เพื่อตรวจสอบความถูกต้องของสติกเกอร์และระบบเสียง</span>
+                </div>
+
+                <!-- Simulation OBS Canvas box -->
+                <div class="creator-obs-screen" id="creator-obs-screen">
+                  
+                  <!-- Snapping guidelines -->
+                  <div id="obs-center-line-v" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; border-left: 1px dashed var(--accent); opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 2;"></div>
+                  <div id="obs-center-line-h" style="position: absolute; left: 0; top: 50%; height: 1px; width: 100%; border-top: 1px dashed var(--accent); opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 2;"></div>
+
+                  <!-- Transparency pattern grid layer -->
+                  <div style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events: none; opacity: 0.15;
+                    background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%);
+                    background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0px; background-color: #000;">
+                  </div>
+
+                  <!-- Jumpscare Overlay screen -->
+                  <div class="creator-jumpscare-overlay" id="creator-jumpscare-overlay">
+                    <span class="creator-screamer-face">👹</span>
+                    <span class="creator-screamer-text" id="creator-screamer-text">BOO! 1,000 THB</span>
+                  </div>
+
+                  <!-- Physical sticker visual representation -->
+                  <div class="creator-sticker-node" id="creator-sticker-node" style="display: none;">💣</div>
+
+                  <!-- Typewriter bubble for Voice simulation -->
+                  <div class="creator-voice-bubble" id="creator-voice-bubble"></div>
+                  
+                  <!-- Grid Safe bounds indicator -->
+                  <div style="position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; border: 1px dashed rgba(255,255,255,0.15); pointer-events: none; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 0.65rem; color: rgba(255,255,255,0.25); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Widget Overlay Boundaries</span>
+                  </div>
+
+                </div>
+
+                <!-- Sim test trigger buttons row -->
+                <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap;">
+                  <button class="preview-btn btn-3d" id="btn-test-sticker" style="flex: 1; padding: 12px 10px; font-size: 0.8rem;">
+                    <span style="font-size: 1.1rem; margin-right: 4px;">💣</span> ทดสอบ 3D Sticker
+                  </button>
+                  <button class="preview-btn btn-tts" id="btn-test-voice" style="flex: 1; padding: 12px 10px; font-size: 0.8rem;">
+                    <span style="font-size: 1.1rem; margin-right: 4px;">🗣️</span> ทดสอบเสียงอ่าน TTS
+                  </button>
+                  <button class="preview-btn btn-jumpscare" id="btn-test-creator-jumpscare" style="flex: 1; padding: 12px 10px; font-size: 0.8rem;">
+                    <span style="font-size: 1.1rem; margin-right: 4px;">👻</span> ทดสอบ Jumpscare
+                  </button>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ================= 4. JUMPSCARE CONFIG TAB ================= -->
+        <div id="tab-jumpscare-config" class="fade-tab-in" style="display: none;">
+          
+          <!-- Header Area -->
+          <div style="margin-bottom: 24px;">
+            <h2 class="card-headline" style="font-size: 1.6rem; font-weight: 800;">Jumpscare Alert Configuration</h2>
+            <span class="card-subheadline">ตั้งค่าระบบและทริกเกอร์แจ้งเตือน Jumpscare เพื่อเพิ่มความสนุกและความตื่นเต้นให้สตรีมของคุณ</span>
+          </div>
+
+          <div class="widget-creator-layout">
+            <!-- LEFT COLUMN: Jumpscare Detail Settings -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              
+              <!-- Section A: Trigger Conditions -->
+              <div class="card" style="padding: 24px;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Trigger Conditions (เงื่อนไขการเปิดใช้งาน)</h3>
+                  <span class="card-subheadline">กำหนดจำนวนเงินบริจาคขั้นต่ำหรือคีย์เวิร์ดลับเพื่อทริกเกอร์</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  <div class="setting-switch-row">
+                    <div class="setting-label-group">
+                      <span class="setting-label">เปิดใช้งานแจ้งเตือนจัมพ์สแกร์</span>
+                      <span class="setting-desc">Enable/Disable Jumpscare alerts globally</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="jumpscare-enabled-toggle" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div>
+                    <label class="setting-label" style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">ยอดบริจาคขั้นต่ำเพื่อทริกเกอร์ (บาท)</label>
+                    <input type="number" id="jumpscare-config-min-amount" class="url-readonly-input" style="width: 100%; cursor: text; background-color: var(--surface);" value="500">
+                  </div>
+
+                  <div>
+                    <label class="setting-label" style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">คีย์เวิร์ดทริกเกอร์ลับ (Secret Trigger Keyword)</label>
+                    <input type="text" id="jumpscare-config-keyword" class="url-readonly-input" style="width: 100%; cursor: text; background-color: var(--surface);" value="!boo">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section B: Scare Assets -->
+              <div class="card" style="padding: 24px;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Scare Assets (สื่อและไฟล์ทริกเกอร์)</h3>
+                  <span class="card-subheadline">อัปโหลดเสียงและไฟล์รูปภาพ/GIF ที่ต้องการให้กะพริบแสดงผล</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  <!-- Drag and Drop Jumpscare Sound -->
+                  <div>
+                    <label class="setting-label" style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">เสียงจัมพ์สแกร์ (Jumpscare Sound)</label>
+                    <div class="file-upload-wrapper">
+                      <button class="file-upload-btn" id="btn-upload-scare-sound">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        ลากวางไฟล์เสียง หรือเลือกจากคอมพิวเตอร์ (.mp3, .wav)
+                      </button>
+                      <input type="file" id="jumpscare-upload-sound" accept="audio/*">
+                    </div>
+                  </div>
+
+                  <!-- Drag and Drop Scare Image/GIF -->
+                  <div>
+                    <label class="setting-label" style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">รูปภาพผี/GIF กะพริบจอ (Screen Flash Image/GIF)</label>
+                    <div class="file-upload-wrapper">
+                      <button class="file-upload-btn" id="btn-upload-scare-image" style="border-color: var(--secondary); background-color: rgba(109, 93, 246, 0.04); color: var(--secondary);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                          <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        ลากวางไฟล์ภาพ หรือเลือกจากคอมพิวเตอร์ (.png, .gif)
+                      </button>
+                      <input type="file" id="jumpscare-upload-image" accept="image/*">
+                    </div>
+                  </div>
+
+                  <!-- Volume Slider -->
+                  <div class="slider-group" style="margin-bottom: 0;">
+                    <div class="slider-header">
+                      <span>ระดับเสียงจัมพ์สแกร์ (Jumpscare Volume)</span>
+                      <span id="label-jumpscare-volume">80%</span>
+                    </div>
+                    <input type="range" id="slider-jumpscare-volume" class="creator-slider" min="0" max="100" value="80">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section C: Queue & Cooldown Management -->
+              <div class="card" style="padding: 24px;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Queue & Protection (ความปลอดภัยสตรีมเมอร์)</h3>
+                  <span class="card-subheadline">ป้องกันความปลอดภัยและจำกัดความถี่การส่งสแกร์ต่อเนื่อง</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  <div>
+                    <label class="setting-label" style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">ระยะเวลา Cooldown พักช่วงเสียง (วินาที)</label>
+                    <input type="number" id="jumpscare-cooldown" class="url-readonly-input" style="width: 100%; cursor: text; background-color: var(--surface);" value="15">
+                  </div>
+
+                  <div class="setting-switch-row">
+                    <div class="setting-label-group">
+                      <span class="setting-label">หยุดแจ้งเตือนอัตโนมัติหากสตรีมเฟรมเรตดรอป (&lt; 30 FPS)</span>
+                      <span class="setting-desc">Auto-pause alerts under low stream performance</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="jumpscare-fps-pause-checkbox">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <button id="btn-save-jumpscare-config" class="preview-btn btn-jumpscare" style="width: 100%; padding: 14px; font-weight: 700; margin-top: 8px;">
+                    บันทึกการตั้งค่า (Save Configurations)
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Preview & Status -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              
+              <!-- Section A: Live OBS Preview Simulator -->
+              <div class="card" style="padding: 24px;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Live OBS Preview Simulator</h3>
+                  <span class="card-subheadline">หน้าต่างจำลอง OBS เพื่อเช็คแสงกระพริบตาและเสียงสยองขวัญ</span>
+                </div>
+
+                <!-- Simulation OBS Canvas box -->
+                <div class="creator-obs-screen" id="jumpscare-obs-screen">
+                  <!-- Transparency pattern grid layer -->
+                  <div style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events: none; opacity: 0.15;
+                    background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%);
+                    background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0px; background-color: #000;">
+                  </div>
+
+                  <!-- Jumpscare Overlay elements inside preview -->
+                  <div class="creator-jumpscare-overlay" id="jumpscare-obs-overlay">
+                    <span class="creator-screamer-face" id="jumpscare-screamer-ghost">👹</span>
+                    <span class="creator-screamer-text" id="jumpscare-screamer-amount-text">BOO! 500 THB</span>
+                  </div>
+
+                  <!-- Center Placeholder Text -->
+                  <div id="jumpscare-obs-placeholder" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(255,255,255,0.4); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; pointer-events: none;">
+                    OBS Screen Preview
+                  </div>
+                </div>
+
+                <button id="btn-trigger-test-jumpscare" class="preview-btn btn-jumpscare" style="width: 100%; margin-top: 16px; padding: 14px; font-weight: 700;">
+                  👻 ทดสอบ Jumpscare Trigger (Test Jumpscare)
+                </button>
+              </div>
+
+              <!-- Section B: Real-time Queue Monitor -->
+              <div class="card" style="padding: 24px;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Real-time Queue Monitor</h3>
+                  <span class="card-subheadline">คิวสำหรับทริกเกอร์เสียงและระบบจืดจาง Jumpscare ที่กำลังรอนำเสนอ</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  <!-- Queue status banner -->
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background-color: var(--gray-50); border: 1px solid var(--border); border-radius: 12px;">
+                    <div>
+                      <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">คิวแจ้งเตือนที่ค้างอยู่:</span>
+                      <span id="label-pending-scares" style="font-size: 1.1rem; font-weight: 800; color: var(--text-primary); margin-left: 6px;">Pending Scares: 0</span>
+                    </div>
+                    <button id="btn-clear-scare-queue" class="pagination-btn" style="border-color: var(--error); color: var(--error); padding: 8px 16px; font-weight: 700; border-radius: 8px; background: transparent;">
+                      Clear Queue
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 5. SETTINGS TAB ================= -->
+        <div id="tab-settings" class="fade-tab-in" style="display: none;">
+          
+          <!-- Header Area -->
+          <div style="margin-bottom: 24px;">
+            <h2 class="card-headline" style="font-size: 1.6rem; font-weight: 800;">Platform Settings & Security</h2>
+            <span class="card-subheadline">จัดการบัญชีผู้ดูแล ระบบความปลอดภัย การชำระเงิน และการเชื่อมต่อ API ของคุณ</span>
+          </div>
+
+          <div class="settings-layout">
+            
+            <!-- Left Sidebar Settings Navigation -->
+            <div class="settings-sidebar">
+              <div class="settings-sidebar-item active" data-setting-tab="profile">
+                <span>👤</span> Account Profile
+              </div>
+              <div class="settings-sidebar-item" data-setting-tab="payout">
+                <span>💳</span> Payout & KYC
+              </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div id="settings-main-content" style="flex: 1;">
+              
+              <!-- 1. Account Profile Placeholder -->
+              <div id="view-setting-profile" class="card" style="padding: 24px; display: block;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Account Profile</h3>
+                  <span class="card-subheadline">รายละเอียดข้อมูลสตรีมเมอร์ส่วนตัว</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  <div>
+                    <label class="setting-label" style="display: block; margin-bottom: 8px;">สตรีมเมอร์แชนแนล (Channel Name)</label>
+                    <input type="text" class="url-readonly-input" style="width: 100%; cursor: text; background-color: var(--surface);" value="MickyLive Channel">
+                  </div>
+                  <div>
+                    <label class="setting-label" style="display: block; margin-bottom: 8px;">อีเมลหลัก (Primary Email)</label>
+                    <input type="email" class="url-readonly-input" style="width: 100%; cursor: text; background-color: var(--surface);" value="streamer@mickylive.tv">
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Payout & KYC View -->
+              <div id="view-setting-payout" class="card" style="padding: 24px; display: none;">
+                <div class="card-header-area" style="margin-bottom: 16px;">
+                  <h3 class="card-headline" style="font-size: 1.15rem; font-weight: 700;">Payout & KYC (ระบบยืนยันตัวตนและบัญชีรับเงิน)</h3>
+                  <span class="card-subheadline">ยืนยันช่องทางการติดต่อให้ครบถ้วนเพื่อเปิดใช้งานการเชื่อมต่อระบบบัญชีธนาคารปลายทาง</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                  
+                  <!-- Step 1: Verification Box (Email & Phone) -->
+                  <div style="padding: 20px; background-color: var(--gray-50); border: 1px solid var(--border); border-radius: 16px;">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary); display: block; margin-bottom: 12px;">ขั้นตอนที่ 1: ยืนยันอีเมลและเบอร์โทรศัพท์ (Contact Verification)</span>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                      
+                      <!-- Email Row -->
+                      <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <label class="setting-label" style="font-size: 0.8rem; font-weight: 600;">อีเมลสำหรับการจัดส่งเอกสารภาษี</label>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                          <input type="email" id="kyc-email-input" class="url-readonly-input" style="flex: 1; cursor: text; background-color: var(--surface);" value="streamer@mickylive.tv">
+                          <button id="btn-kyc-verify-email" class="pagination-btn" style="white-space: nowrap; font-weight: 700; min-width: 110px;">ส่ง OTP ยืนยัน</button>
+                        </div>
+                        <!-- Email OTP Input (hidden by default) -->
+                        <div id="kyc-email-otp-group" style="display: none; gap: 12px; align-items: center; margin-top: 8px;">
+                          <input type="text" id="kyc-email-otp" class="url-readonly-input" style="max-width: 120px; text-align: center; font-family: monospace; letter-spacing: 4px;" placeholder="CODE">
+                          <button id="btn-kyc-submit-email-otp" class="btn-copy-widget btn-primary-gradient" style="padding: 8px 16px; font-size: 0.8rem; color: var(--text-white);">ตรวจสอบ OTP</button>
+                        </div>
+                        <span id="kyc-email-status" style="font-size: 0.75rem; font-weight: 700; color: var(--warning); display: flex; align-items: center; gap: 4px;">
+                          ⚠️ ยังไม่ได้ยืนยันอีเมล
+                        </span>
+                      </div>
+
+                      <!-- Phone Row -->
+                      <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <label class="setting-label" style="font-size: 0.8rem; font-weight: 600;">เบอร์โทรศัพท์สำหรับรับ SMS แจ้งเตือนยอดเงิน</label>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                          <input type="tel" id="kyc-phone-input" class="url-readonly-input" style="flex: 1; cursor: text; background-color: var(--surface);" placeholder="08X-XXX-XXXX">
+                          <button id="btn-kyc-verify-phone" class="pagination-btn" style="white-space: nowrap; font-weight: 700; min-width: 110px;">ส่ง SMS OTP</button>
+                        </div>
+                        <!-- Phone OTP Input (hidden by default) -->
+                        <div id="kyc-phone-otp-group" style="display: none; gap: 12px; align-items: center; margin-top: 8px;">
+                          <input type="text" id="kyc-phone-otp" class="url-readonly-input" style="max-width: 120px; text-align: center; font-family: monospace; letter-spacing: 4px;" placeholder="CODE">
+                          <button id="btn-kyc-submit-phone-otp" class="btn-copy-widget btn-primary-gradient" style="padding: 8px 16px; font-size: 0.8rem; color: var(--text-white);">ตรวจสอบ OTP</button>
+                        </div>
+                        <span id="kyc-phone-status" style="font-size: 0.75rem; font-weight: 700; color: var(--warning); display: flex; align-items: center; gap: 4px;">
+                          ⚠️ ยังไม่ได้ยืนยันเบอร์โทรศัพท์
+                        </span>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <!-- Step 2: Connect Bank Account Form (Locked by default) -->
+                  <div id="kyc-bank-container" style="padding: 20px; border: 1px solid var(--border); border-radius: 16px; opacity: 0.45; pointer-events: none; transition: all 0.3s ease; position: relative;">
+                    
+                    <!-- Locked Overlay cover -->
+                    <div id="kyc-bank-locked-banner" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background-color: rgba(255,255,255,0.6); border-radius: 16px; z-index: 10; font-weight: 700; color: var(--text-secondary); text-align: center; padding: 20px;">
+                      🔒 กรุณายืนยันอีเมลและเบอร์โทรศัพท์ในขั้นตอนที่ 1 เพื่อปลดล็อกการเชื่อมต่อธนาคาร
+                    </div>
+
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary); display: block; margin-bottom: 12px;">ขั้นตอนที่ 2: เชื่อมต่อบัญชีธนาคารสำหรับการถอนเงิน (Bank Account Integration)</span>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                      
+                      <div>
+                        <label class="setting-label" style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">ธนาคารปลายทาง</label>
+                        <select id="kyc-bank-name" class="analytics-select" style="width: 100%;">
+                          <option value="kbank">ธนาคารกสิกรไทย (Kasikornbank)</option>
+                          <option value="scb">ธนาคารไทยพาณิชย์ (Siam Commercial Bank)</option>
+                          <option value="bbl">ธนาคารกรุงเทพ (Bangkok Bank)</option>
+                          <option value="ktb">ธนาคารกรุงไทย (Krungthai Bank)</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label class="setting-label" style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">เลขที่บัญชีธนาคาร (Account Number)</label>
+                        <input type="text" id="kyc-bank-account-num" class="url-readonly-input" style="width: 100%; cursor: text; background-color: var(--surface);" placeholder="XXX-X-XXXXX-X">
+                      </div>
+
+                      <div>
+                        <label class="setting-label" style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">ชื่อเจ้าของบัญชี (Account Holder Name)</label>
+                        <input type="text" id="kyc-bank-account-name" class="url-readonly-input" style="width: 100%; cursor: text; background-color: var(--surface);" placeholder="ระบุชื่อบัญชีตรงตามบัตรประชาชน">
+                      </div>
+
+                      <button id="btn-kyc-connect-bank" class="preview-btn btn-donate" style="width: 100%; padding: 12px; font-weight: 700; margin-top: 8px;">
+                        🔗 บันทึกเชื่อมต่อบัญชีธนาคาร (Connect Bank Account)
+                      </button>
+
+                    </div>
+                  </div>
+
+                  <!-- Success Banner (hidden by default) -->
+                  <div id="kyc-success-banner" style="display: none; padding: 16px; background-color: rgba(22, 196, 127, 0.05); border: 1px solid var(--success); border-radius: 12px; align-items: center; gap: 12px;">
+                    <span style="font-size: 1.5rem; color: var(--success);">✅</span>
+                    <div>
+                      <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">การยืนยันตัวตนสำเร็จ บัญชีเชื่อมต่อเรียบร้อย!</span>
+                      <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 2px 0 0 0;">ยินดีด้วย! บัญชีธนาคารของคุณพร้อมสำหรับการรับรายได้โดเนทเรียบร้อยแล้ว 🎉</p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script type="module" src="/script.ts"></script>
+</body>
+</html>
